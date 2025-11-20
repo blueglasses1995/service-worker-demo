@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step 2: キャッシング戦略</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Step 2: Cache First 戦略</h1>
+
+    <div id="status" class="status info">準備中...</div>
+
+    <div class="controls">
+      <h2>操作</h2>
+      <button onclick="registerSW()">Service Worker 登録</button>
+      <button onclick="testCache()">キャッシュテスト</button>
+      <button onclick="clearCaches()">キャッシュクリア</button>
+      <button onclick="showCacheContents()">キャッシュ内容表示</button>
+    </div>
+
+    <div id="output"></div>
+
+    <div class="info-box">
+      <h3>Cache First 戦略の動作</h3>
+      <ol>
+        <li>最初にキャッシュを確認</li>
+        <li>キャッシュにあればそれを返す（高速）</li>
+        <li>なければネットワークから取得してキャッシュ</li>
+      </ol>
+    </div>
+
+    <div class="demo-section">
+      <h3>画像のキャッシュデモ</h3>
+      <button onclick="loadImage()">画像を読み込む</button>
+      <div id="image-container"></div>
+      <p>開発者ツールのNetworkタブで、2回目以降はキャッシュから読み込まれることを確認できます。</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
